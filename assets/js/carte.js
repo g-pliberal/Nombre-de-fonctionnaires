@@ -608,7 +608,7 @@
       if (effectif(c, "ensemble", i) == null && effectif(c, "fpe", i) == null) {
         zoneFiche.innerHTML = `<h3>${nomDe(c)} <span style="font-weight:500;color:var(--texte-doux)">(${c})</span></h3>
           <p>${messageSansDonnee(c)}</p>
-          <p><button type="button" class="bouton bouton--secondaire" id="fiche-fermer">Revenir à la France entière</button></p>`;
+          <p><button type="button" class="bouton bouton--secondaire" id="fiche-fermer">Revenir à l'ensemble de la France</button></p>`;
         zoneFiche.querySelector("#fiche-fermer").addEventListener("click", () => selectionner(null, true));
         return;
       }
@@ -633,7 +633,7 @@
         </dl>
         ${alerte ? `<p class="encadre encadre--attention" style="font-size:.9em"><strong>À noter :</strong> ${alerte}</p>` : ""}
         <div class="sparkline" id="fiche-spark"></div>
-        <p><button type="button" class="bouton bouton--secondaire" id="fiche-fermer">Revenir à la France entière</button></p>`;
+        <p><button type="button" class="bouton bouton--secondaire" id="fiche-fermer">Revenir à l'ensemble de la France</button></p>`;
       // La petite courbe suit la période affichée (homogène par défaut).
       const k0 = premierIndice();
       const anneesS = annees.slice(k0);
@@ -643,7 +643,7 @@
         annees: anneesS, valeurs: serie, reference: ref,
         formatValeur: etat.indicateur === "effectif" ? PLF.fmt.nombre : PLF.fmt.decimal1,
         libelle: etat.indicateur === "effectif" ? `Agents, ${nomDe(c)}` : `Pour 1 000 hab., ${nomDe(c)}`,
-        libelleRef: "France entière",
+        libelleRef: "France hors Mayotte",
       });
       zoneFiche.querySelector("#fiche-fermer").addEventListener("click", () => selectionner(null, true));
     }
@@ -846,7 +846,7 @@
       if (!vals.length) return;
       const haut = vals[0], bas = vals[vals.length - 1];
       const vf = valeurFrance();
-      PLF.annoncer(`${titre.textContent}. France entière : ${formatValeur(vf)}. Valeur la plus élevée : ${nomDe(haut.c)}, ${formatValeur(haut.v)}. La plus faible : ${nomDe(bas.c)}, ${formatValeur(bas.v)}.`);
+      PLF.annoncer(`${titre.textContent}. France hors Mayotte : ${formatValeur(vf)}. Valeur la plus élevée : ${nomDe(haut.c)}, ${formatValeur(haut.v)}. La plus faible : ${nomDe(bas.c)}, ${formatValeur(bas.v)}.`);
     }
 
     // Taille des textes constante à l'écran, quelle que soit la largeur de la carte.

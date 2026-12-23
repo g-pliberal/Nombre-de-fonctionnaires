@@ -269,6 +269,19 @@ def construire_national(cat: dict) -> dict:
     fonct_max_a = max(annees_st, key=lambda a: st["ensemble"]["fonctionnaires"][a])
     hors_fp = sum(x["milliers"] for x in large if x["ensemble"] != "Fonction publique")
 
+    # Contrats aidés : exclus de toutes les séries du site, leur recul est rappelé sur la page d'accueil
+    aides = {int(l["annee"]): l for l in lire("contrats_aides.csv")}
+    verifier(a_c in aides and a_fin in aides, f"contrats_aides.csv : années {a_c} et {a_fin} attendues")
+    for a, l in aides.items():
+        verifier(abs(nombre(l["total_hors_contrats_aides"]) - actu[a]["total"]) <= 1,
+                 f"contrats_aides.csv : total hors contrats aidés de {a} différent de effectifs_par_versant.csv")
+        verifier(nombre(l["total_avec_contrats_aides"]) - nombre(l["total_hors_contrats_aides"]) == nombre(l["contrats_aides"]),
+                 f"contrats_aides.csv : différence incohérente en {a}")
+
+    def hausse_depuis_ref(colonne: str) -> str:
+        h = 100 * (nombre(aides[a_fin][colonne]) / nombre(aides[a_c][colonne]) - 1)
+        return ("+" if h >= 0 else "−") + fr(abs(h), 1) + " %"
+
     cles = {
         "annee": str(a_fin),
         "premiere_annee": str(annees[0]),
@@ -288,6 +301,10 @@ def construire_national(cat: dict) -> dict:
         "annee_categories": str(annees_ca[-1]),
         "contractuels_hausse": "+" + fr(100 * (contr / contr_c - 1), 0) + " %",
         "contractuels_annee_ref": str(a_c),
+        "aides_debut": fr(round(nombre(aides[a_c]["contrats_aides"]), -3)),
+        "aides_fin": fr(round(nombre(aides[a_fin]["contrats_aides"]), -3)),
+        "hausse_hors_aides": hausse_depuis_ref("total_hors_contrats_aides"),
+        "hausse_avec_aides": hausse_depuis_ref("total_avec_contrats_aides"),
         "fonctionnaires_max_annee": str(fonct_max_a),
         "fonctionnaires_max_millions": millions(st["ensemble"]["fonctionnaires"][fonct_max_a]),
         "hors_fp_millions": fr(hors_fp / 1000, 1).replace(",0", "") + " million" + ("s" if hors_fp >= 2000 else ""),
