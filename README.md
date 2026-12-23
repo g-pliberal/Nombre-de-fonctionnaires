@@ -175,7 +175,8 @@ L'Insee et la DGAFP publient les effectifs de l'année N-1 en fin d'année N
 4. Restent à revoir à la main : les références des sources dans `sources.csv` et dans
    `outils/construire_donnees.py` (identifiants comme `DGAFP_RA2026_EFF`, noms de fichiers
    datés comme `salaires_2024_fonction_publique.csv`), la description des sources de
-   `methode.html` et les commentaires qui décrivent une année précise (événements, ruptures).
+   `methode.html` et les commentaires qui décrivent une année précise (événements, ruptures) ;
+   dans `retraites.html`, les taux de cotisation de 2026, écrits à la main en attendant ceux de la DGAFP.
 5. Ouvrir `index.html` pour contrôler, puis publier (commit + push).
 
 À chaque push et à chaque pull request, un contrôle automatique (GitHub Actions,
